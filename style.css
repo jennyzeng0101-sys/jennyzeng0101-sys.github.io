@@ -1,0 +1,348 @@
+/* ========================================
+   🔮 運勢占卜網站 — 樣式表
+   ======================================== */
+
+/* ---------- 基礎變數 ---------- */
+:root {
+  --bg-primary: #0d0b1a;
+  --bg-secondary: #1a1530;
+  --bg-card: rgba(30, 25, 55, 0.85);
+  --accent-gold: #f0c040;
+  --accent-gold-dim: #c99a2e;
+  --accent-purple: #9b6dff;
+  --accent-purple-dim: #7044cc;
+  --text-primary: #eee8ff;
+  --text-secondary: #b0a4cc;
+  --text-muted: #7a6f99;
+  --border-glow: rgba(155, 109, 255, 0.35);
+  --shadow-glow: 0 0 30px rgba(155, 109, 255, 0.2);
+  --radius: 16px;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Reset & Base ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ---------- 星空背景 ---------- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(1.2px 1.2px at 20% 30%, rgba(255, 255, 255, 0.7) 50%, transparent 50%),
+    radial-gradient(1px 1px at 60% 70%, rgba(255, 255, 255, 0.5) 50%, transparent 50%),
+    radial-gradient(1.5px 1.5px at 80% 20%, rgba(255, 255, 255, 0.6) 50%, transparent 50%),
+    radial-gradient(1px 1px at 40% 80%, rgba(255, 255, 255, 0.4) 50%, transparent 50%),
+    radial-gradient(1.3px 1.3px at 10% 60%, rgba(255, 255, 255, 0.5) 50%, transparent 50%),
+    radial-gradient(0.8px 0.8px at 70% 40%, rgba(255, 255, 255, 0.6) 50%, transparent 50%),
+    radial-gradient(1px 1px at 90% 90%, rgba(255, 255, 255, 0.3) 50%, transparent 50%),
+    radial-gradient(1.1px 1.1px at 50% 10%, rgba(255, 255, 255, 0.5) 50%, transparent 50%);
+  animation: twinkle 6s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes twinkle {
+  0%   { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* ---------- 主容器 ---------- */
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  padding: 2rem 1.25rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* ---------- 頁首 ---------- */
+.header {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.header__icon {
+  font-size: 3rem;
+  display: block;
+  animation: floatIcon 3s ease-in-out infinite;
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+.header__title {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.05em;
+  margin: 0.4rem 0;
+}
+
+.header__subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ---------- 水晶球 Canvas ---------- */
+.crystal-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#crystalCanvas {
+  border-radius: 50%;
+  filter: drop-shadow(0 0 20px rgba(155, 109, 255, 0.4));
+}
+
+/* ---------- 占卜按鈕 ---------- */
+.divine-btn {
+  position: relative;
+  padding: 1rem 2.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--bg-primary);
+  background: linear-gradient(135deg, var(--accent-gold), #ffd966);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  box-shadow: 0 4px 20px rgba(240, 192, 64, 0.4);
+  transition: var(--transition);
+  overflow: hidden;
+}
+
+.divine-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.divine-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 28px rgba(240, 192, 64, 0.55);
+}
+
+.divine-btn:hover::after {
+  transform: translateX(100%);
+}
+
+.divine-btn:active {
+  transform: scale(0.97);
+}
+
+.divine-btn.shaking {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  20%      { transform: rotate(-8deg); }
+  40%      { transform: rotate(8deg); }
+  60%      { transform: rotate(-5deg); }
+  80%      { transform: rotate(5deg); }
+}
+
+/* ---------- 結果區 ---------- */
+.result-section {
+  width: 100%;
+  display: none;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.result-section.visible {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.result-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius);
+  padding: 1.75rem 1.5rem;
+  box-shadow: var(--shadow-glow);
+  backdrop-filter: blur(12px);
+}
+
+.result-card__header {
+  text-align: center;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(155, 109, 255, 0.2);
+}
+
+.result-card__icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.result-card__type {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+.result-card__desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin-top: 0.3rem;
+}
+
+/* 各面向分析 */
+.result-card__aspects {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.aspect {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.aspect__icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  width: 2rem;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.aspect__body {
+  flex: 1;
+}
+
+.aspect__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-purple);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.aspect__text {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  line-height: 1.55;
+  margin-top: 0.15rem;
+}
+
+/* 星級 */
+.aspect__stars {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: 0.4rem;
+  font-size: 0.85rem;
+}
+
+/* 結語 */
+.result-card__closing {
+  text-align: center;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(155, 109, 255, 0.2);
+}
+
+.result-card__quote {
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--accent-gold);
+  line-height: 1.6;
+}
+
+/* ---------- 再占卜一次按鈕 ---------- */
+.retry-btn {
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: transparent;
+  border: 2px solid var(--accent-purple);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: 0.05em;
+}
+
+.retry-btn:hover {
+  background: var(--accent-purple);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(155, 109, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.retry-btn:active {
+  transform: scale(0.97);
+}
+
+/* ---------- 頁尾 ---------- */
+.footer {
+  margin-top: 2rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ---------- 隱藏 ---------- */
+.hidden {
+  display: none !important;
+}
+
+/* ---------- RWD ---------- */
+@media (max-width: 400px) {
+  .header__title {
+    font-size: 1.6rem;
+  }
+
+  .divine-btn {
+    padding: 0.85rem 2rem;
+    font-size: 1rem;
+  }
+
+  .result-card {
+    padding: 1.25rem 1rem;
+  }
+}

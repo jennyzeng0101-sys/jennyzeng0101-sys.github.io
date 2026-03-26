@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="🔮 神秘運勢占卜網站 — 點擊水晶球，揭開今日命運！涵蓋工作、學業、愛情、金錢運勢分析。" />
+  <title>🔮 命運水晶球 — 今日運勢占卜</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ===== 頁首 ===== -->
+    <header class="header">
+      <span class="header__icon">🔮</span>
+      <h1 class="header__title">命運水晶球</h1>
+      <p class="header__subtitle">
+        凝視水晶球，感受宇宙的低語……<br />
+        點擊下方按鈕，揭曉你的今日運勢！
+      </p>
+    </header>
+
+    <!-- ===== 水晶球 Canvas ===== -->
+    <div class="crystal-wrap">
+      <canvas id="crystalCanvas" width="200" height="200"></canvas>
+    </div>
+
+    <!-- ===== 占卜按鈕 ===== -->
+    <button id="btnDivine" class="divine-btn" type="button">✨ 開始占卜 ✨</button>
+
+    <!-- ===== 結果區 ===== -->
+    <section id="resultSection" class="result-section" aria-live="polite">
+      <div class="result-card">
+
+        <!-- 結果標題 -->
+        <div class="result-card__header">
+          <span id="resultIcon" class="result-card__icon"></span>
+          <h2 id="resultType" class="result-card__type"></h2>
+          <p id="resultDesc" class="result-card__desc"></p>
+        </div>
+
+        <!-- 各面向分析 -->
+        <div id="aspectsWrap" class="result-card__aspects"></div>
+
+        <!-- 結語 -->
+        <div class="result-card__closing">
+          <p id="resultQuote" class="result-card__quote"></p>
+        </div>
+
+      </div>
+
+      <!-- 再占卜一次 -->
+      <div style="text-align:center; margin-top:1.25rem;">
+        <button id="btnRetry" class="retry-btn" type="button">🔄 再占卜一次</button>
+      </div>
+    </section>
+
+    <!-- ===== 頁尾 ===== -->
+    <footer class="footer">
+      ✦ 占卜結果僅供娛樂，命運掌握在你手中 ✦
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
